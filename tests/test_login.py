@@ -3,6 +3,7 @@ import allure
 import pytest
 from data.user_data import get_valid_user
 from data.endpoints import BASE_URL, AuthEndpoints
+from data.response_message import ErrorMessages
 
 
 @allure.epic("Авторизация")
@@ -46,7 +47,7 @@ class TestUserLogin:
         })
 
         assert response.status_code == 401
-        assert response.json()["message"] == "email or password are incorrect"
+        assert response.json()["message"] == ErrorMessages.INVALID_CREDENTIALS
     
     def teardown_method(self, method):
         with allure.step("Удаляем пользователя, если он был создан"):

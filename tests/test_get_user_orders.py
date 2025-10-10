@@ -3,6 +3,7 @@ import allure
 
 from data.endpoints import BASE_URL, AuthEndpoints, OrdersEndpoints, IngredientsEndpoints
 from data.user_data import get_valid_user
+from data.response_message import ErrorMessages
 
 
 @allure.epic("Получение заказа")
@@ -45,7 +46,7 @@ class TestGetOrder:
 
         assert response.status_code == 401
         assert response.json()["success"] is False
-        assert response.json()["message"] == "You should be authorised"
+        assert response.json()["message"] == ErrorMessages.UNAUTHORIZED
 
     def teardown_method(self, method):
         with allure.step("Удаляем пользователя, если он был создан"):

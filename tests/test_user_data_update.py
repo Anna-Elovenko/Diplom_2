@@ -3,6 +3,7 @@ import requests
 import allure
 from data.user_data import *
 from data.endpoints import BASE_URL, AuthEndpoints
+from data.response_message import ErrorMessages
 
 @allure.epic("Обновление данных пользователя")
 class TestUserUpdate:
@@ -46,7 +47,7 @@ class TestUserUpdate:
             update_field: new_value
         })
         assert response.status_code == 401
-        assert response.json()["message"] == "You should be authorised"
+        assert response.json()["message"] == ErrorMessages.UNAUTHORIZED
 
     
     def teardown_method(self, method):

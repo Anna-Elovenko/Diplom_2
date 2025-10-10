@@ -3,6 +3,7 @@ import allure
 
 from data.endpoints import BASE_URL, AuthEndpoints, IngredientsEndpoints, OrdersEndpoints
 from data.user_data import get_valid_user
+from data.response_message import ErrorMessages
 
 
 @allure.epic("Создание заказа")
@@ -54,7 +55,7 @@ class TestCreateOrder:
 
         assert response.status_code == 400
         assert response.json()["success"] is False
-        assert response.json()["message"] == "Ingredient ids must be provided"
+        assert response.json()["message"] == ErrorMessages.INGREDIENTS_REQUIRED
 
 
     @allure.title("Создание заказа с неверными ингредиентами (авторизованный пользователь)")
